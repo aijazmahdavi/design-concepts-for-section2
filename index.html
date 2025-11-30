@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Church Layout Variations</title>
+<style>
+    /* --- GLOBAL RESETS --- */
+    body { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; background: #eef2f5; margin: 0; padding: 40px; color: #333; }
+    h2, h3, h4 { margin-top: 0; }
+    p { line-height: 1.6; color: #555; }
+    ul { list-style: none; padding: 0; }
+    
+    /* Utility for separation label */
+    .layout-label {
+        background: #333; color: #fff; padding: 10px 20px; display: inline-block;
+        margin-top: 60px; margin-bottom: 20px; font-weight: bold; text-transform: uppercase; letter-spacing: 2px; border-radius: 4px;
+    }
+    
+    /* --- COLOR VARIABLES --- */
+    :root {
+        --brand: #4A148C; /* Deep Purple */
+        --brand-light: #f3e5f5;
+        --accent: #FFC107; /* Gold/Yellow for highlights */
+    }
+
+    /* =========================================
+       OPTION 1: THE MODERN GRID (CARDS)
+       ========================================= */
+    .grid-wrapper {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 25px;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .grid-card {
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        border-top: 4px solid var(--brand);
+        display: flex;
+        flex-direction: column;
+    }
+
+    .grid-card h3 { color: var(--brand); font-size: 1.4rem; margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+    
+    .time-list li { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed #eee; font-size: 0.95rem; }
+    .time-list strong { color: var(--brand); }
+    
+    .grid-btn { 
+        margin-top: auto; 
+        text-align: center; 
+        background: var(--brand); 
+        color: white; 
+        padding: 10px; 
+        border-radius: 6px; 
+        text-decoration: none; 
+        font-weight: 600; 
+        display: block;
+        margin-top: 20px;
+    }
+    .grid-links a { display: block; color: var(--brand); text-decoration: underline; margin-top: 5px; font-size: 0.9rem; }
+
+
+    /* =========================================
+       OPTION 2: THE FOCUS SIDEBAR (ASYMMETRICAL)
+       ========================================= */
+    .sidebar-wrapper {
+        display: flex;
+        flex-wrap: wrap;
+        max-width: 1100px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(74, 20, 140, 0.15);
+    }
+
+    .sidebar-left {
+        flex: 1 1 350px; /* Takes roughly 40% width */
+        background: var(--brand);
+        color: white;
+        padding: 40px;
+        position: relative;
+    }
+
+    .sidebar-right {
+        flex: 2 1 400px; /* Takes roughly 60% width */
+        padding: 40px;
+    }
+
+    /* Left Side specific styles */
+    .sidebar-left h2 { font-size: 2.2rem; margin-bottom: 5px; }
+    .series-tag { background: rgba(255,255,255,0.2); padding: 5px 10px; border-radius: 20px; font-size: 0.85rem; display: inline-block; margin-bottom: 25px; }
+    .sidebar-time { display: flex; align-items: center; margin-bottom: 15px; }
+    .sidebar-time span.time { font-weight: bold; font-size: 1.2rem; width: 80px; color: #ffeb3b; }
+    .sidebar-btn { background: white; color: var(--brand); padding: 12px 25px; border-radius: 30px; text-decoration: none; font-weight: bold; display: inline-block; margin-top: 20px; }
+
+    /* Right Side specific styles */
+    .content-block { margin-bottom: 30px; padding-left: 20px; border-left: 3px solid #eee; }
+    .content-block h3 { color: var(--brand); display: flex; align-items: center; gap: 10px; }
+    .content-block a { color: var(--brand); font-weight: bold; text-decoration: none; margin-right: 15px; font-size: 0.9rem; }
+
+
+    /* =========================================
+       OPTION 3: THE HORIZONTAL HERO (BANNER)
+       ========================================= */
+    .hero-wrapper {
+        max-width: 1000px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+
+    .hero-top {
+        background: linear-gradient(135deg, #4A148C 0%, #7B1FA2 100%);
+        color: white;
+        padding: 50px 30px;
+        text-align: center;
+    }
+    
+    .hero-times-row {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        margin: 25px 0;
+    }
+    
+    .hero-pill { background: rgba(255,255,255,0.15); padding: 8px 16px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.3); }
+
+    .hero-bottom { display: flex; flex-wrap: wrap; }
+    .hero-col { flex: 1 1 300px; padding: 40px; border-right: 1px solid #eee; }
+    .hero-col:last-child { border-right: none; }
+    
+    .hero-btn-outline { border: 1px solid white; color: white; padding: 10px 20px; text-decoration: none; border-radius: 4px; margin: 5px; display: inline-block; transition: 0.3s; }
+    .hero-btn-outline:hover { background: white; color: var(--brand); }
+    
+    .icon-title { font-size: 1.2rem; font-weight: bold; color: #333; margin-bottom: 10px; display: block; }
+    .sub-link { display: block; color: var(--brand); margin-top: 5px; text-decoration: none; font-weight: 500; }
+
+</style>
+</head>
+<body>
+
+<div class="layout-label">Option 1: The Modern Grid Cards</div>
+<div class="grid-wrapper">
+    <div class="grid-card">
+        <h3>Join Us This Sunday!</h3>
+        <p style="font-size: 0.9rem; color: #777;">Series: <em>Prayers Of Advent</em></p>
+        <ul class="time-list">
+            <li><strong>7:15</strong> Traditional Service</li>
+            <li><strong>9:00</strong> Q&A / Japanese Service</li>
+            <li><strong>10:45</strong> Family Service</li>
+            <li><strong>9:00</strong> Kids Sunday School</li>
+        </ul>
+        <a href="#" class="grid-btn">Plan A Visit</a>
+        <div class="grid-links" style="text-align:center; margin-top:10px;">
+            <a href="#">Sermon Notes</a>
+            <a href="#">Live Stream @ 10:45</a>
+        </div>
+    </div>
+
+    <div class="grid-card">
+        <h3>Ohana Small Groups</h3>
+        <p>Find fellowship, support, and spiritual nurturing. Contact Pastor John Barrow at 841-7022.</p>
+        <div class="grid-links">
+            <a href="#">📄 11/23 Discussion Questions</a>
+            <a href="#">📄 11/16 Discussion Questions</a>
+        </div>
+        <a href="#" class="grid-btn" style="background: transparent; color:var(--brand); border: 2px solid var(--brand);">Find A Group</a>
+    </div>
+
+    <div class="grid-card">
+        <h3>Prayer Ministry</h3>
+        <p>Prayer is most important. We not only talk to God but listen to Him.</p>
+        <div style="background:#f9f9f9; padding:10px; border-radius:5px; font-size:0.9rem; margin-bottom:10px;">
+            <strong>Need Prayer?</strong><br>
+            Teams available after each service (7:15, 9, 10:45). Look for lanyards.
+        </div>
+        <a href="#" class="grid-btn">Contact Us for Prayer</a>
+    </div>
+</div>
+
+
+<div class="layout-label">Option 2: The Focus Sidebar</div>
+<div class="sidebar-wrapper">
+    <div class="sidebar-left">
+        <h2>Sunday Worship</h2>
+        <span class="series-tag">Series: Prayers Of Advent</span>
+        
+        <div class="sidebar-time">
+            <span class="time">7:15</span> <span>Traditional</span>
+        </div>
+        <div class="sidebar-time">
+            <span class="time">9:00</span> <span>Q&A & Japanese</span>
+        </div>
+        <div class="sidebar-time">
+            <span class="time">10:45</span> <span>Family Service</span>
+        </div>
+        <div class="sidebar-time" style="margin-top:20px; opacity: 0.8; font-size: 0.9rem;">
+            <span class="time" style="font-size:0.9rem;">9:00</span> <span>Kids School & Classes</span>
+        </div>
+
+        <a href="#" class="sidebar-btn">Plan A Visit</a>
+        <div style="margin-top: 15px; font-size: 0.85rem; opacity: 0.8;">
+            Virtual? Watch on YouTube @ 10:45
+        </div>
+    </div>
+
+    <div class="sidebar-right">
+        <div class="content-block">
+            <h3>👥 Ohana Small Groups</h3>
+            <p>Dig deeper this week. Continue the discussion from the Sunday sermon by joining an "Ohana Group" to find fellowship. Contact Pastor John Barrow.</p>
+            <div>
+                <a href="#">Find A Group &rarr;</a>
+                <a href="#">Discussion Questions &rarr;</a>
+            </div>
+        </div>
+
+        <div class="content-block" style="border-left-color: #FFC107;">
+            <h3>🙏 Prayer Support</h3>
+            <p>Prayer teams of six will be ready to pray with you after every service. Prayer is private and confidential.</p>
+            <div>
+                <a href="#">Contact Us &rarr;</a>
+                <a href="#">More Info &rarr;</a>
+            </div>
+        </div>
+        
+        <p style="font-size: 0.8rem; color: #999; margin-top: 30px;">
+            *Hearing assistance available for sanctuary services via Audio Fetch App.
+        </p>
+    </div>
+</div>
+
+
+<div class="layout-label">Option 3: The Horizontal Hero</div>
+<div class="hero-wrapper">
+    <div class="hero-top">
+        <h2 style="font-size: 2.5rem; margin-bottom: 5px;">Join Us This Sunday!</h2>
+        <p style="color: rgba(255,255,255,0.9);">Current Series: <strong>Prayers Of Advent</strong></p>
+        
+        <div class="hero-times-row">
+            <div class="hero-pill">7:15 Traditional</div>
+            <div class="hero-pill">9:00 Q&A</div>
+            <div class="hero-pill">10:45 Family</div>
+        </div>
+        
+        <div>
+            <a href="#" class="hero-btn-outline" style="background:white; color:var(--brand); font-weight:bold;">Plan A Visit</a>
+            <a href="#" class="hero-btn-outline">Sermon Notes</a>
+        </div>
+    </div>
+
+    <div class="hero-bottom">
+        <div class="hero-col">
+            <span class="icon-title" style="color:var(--brand);">Dig Deeper This Week</span>
+            <p>Join an <strong>Ohana Small Group</strong> to find fellowship and Bible study. Contact Pastor John Barrow at 841-7022.</p>
+            <a href="#" class="sub-link">▸ Find A Group</a>
+            <a href="#" class="sub-link">▸ Latest Discussion Questions</a>
+        </div>
+        
+        <div class="hero-col" style="background: #fafafa;">
+            <span class="icon-title" style="color:var(--brand);">Need Prayer?</span>
+            <p>We listen to God and talk to Him. Teams available after every service (7:15, 9, 10:45). Look for lanyards.</p>
+            <a href="#" class="sub-link">▸ Request Prayer</a>
+            <a href="#" class="sub-link">▸ Hearing Assistance Info</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
